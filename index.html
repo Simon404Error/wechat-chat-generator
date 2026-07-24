@@ -79,7 +79,9 @@ input, select, textarea { font-family: inherit; outline: none; }
   width: 40px; height: 40px; border-radius: 4px;
   display: flex; align-items: center; justify-content: center;
   font-size: 16px; font-weight: 600; color: #fff; flex-shrink: 0;
+  overflow: hidden;
 }
+.session-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .session-info { flex: 1; min-width: 0; }
 .session-name { font-size: 14px; font-weight: 500; color: #191919; }
 .session-type { font-size: 11px; color: #999; }
@@ -113,6 +115,58 @@ input, select, textarea { font-family: inherit; outline: none; }
   border-radius: 6px; font-size: 13px; background: #fff;
 }
 .setting-row input:focus, .setting-row select:focus { border-color: #07C160; }
+
+/* ===== Avatar Customization ===== */
+.avatar-custom { display: flex; align-items: center; gap: 10px; }
+.avatar-preview {
+  width: 48px; height: 48px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 600; color: #fff;
+  flex-shrink: 0; overflow: hidden; cursor: pointer;
+  position: relative; border: 2px solid transparent;
+  transition: border-color 0.15s;
+}
+.avatar-preview:hover { border-color: #07C160; }
+.avatar-preview img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-preview .avatar-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.45); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; opacity: 0; transition: opacity 0.15s;
+}
+.avatar-preview:hover .avatar-overlay { opacity: 1; }
+.avatar-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+.avatar-actions button {
+  padding: 4px 10px; border-radius: 4px; font-size: 11px;
+  background: #fff; border: 1px solid #d0d0d0; color: #555;
+  transition: all 0.15s;
+}
+.avatar-actions button:hover { border-color: #07C160; color: #07C160; }
+.avatar-reset { color: #e74c3c; border-color: #fde8e8; }
+.avatar-reset:hover { color: #e74c3c !important; border-color: #e74c3c !important; }
+.avatar-color-input {
+  width: 28px; height: 28px; border: 1px solid #ddd; border-radius: 4px;
+  padding: 0; cursor: pointer;
+}
+
+/* ===== Toggle Switch ===== */
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
+.toggle-row > span { font-size: 13px; color: #555; }
+.toggle-switch {
+  position: relative; width: 40px; height: 22px; flex-shrink: 0;
+}
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.toggle-slider {
+  position: absolute; inset: 0; border-radius: 11px;
+  background: #ccc; cursor: pointer; transition: background 0.2s;
+}
+.toggle-slider::before {
+  content: ''; position: absolute; left: 2px; top: 2px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; transition: transform 0.2s;
+}
+.toggle-switch input:checked + .toggle-slider { background: #07C160; }
+.toggle-switch input:checked + .toggle-slider::before { transform: translateX(18px); }
 
 /* ===== Message Editor ===== */
 .msg-editor { padding: 0 16px; }
@@ -157,6 +211,17 @@ input, select, textarea { font-family: inherit; outline: none; }
 }
 .btn-add-msg:hover { background: #e8f8ef; }
 
+/* ===== Empty State ===== */
+.empty-state {
+  text-align: center; padding: 60px 20px; color: #999;
+}
+.empty-state p { margin-bottom: 14px; font-size: 14px; line-height: 1.6; }
+.empty-state button {
+  padding: 8px 20px; border-radius: 6px;
+  background: #07C160; color: #fff; font-size: 13px;
+}
+.empty-state button:hover { background: #06ad56; }
+
 /* ===== Controls Footer ===== */
 .ctrl-footer {
   padding: 12px 16px; border-top: 1px solid #e0e0e0;
@@ -200,7 +265,9 @@ input, select, textarea { font-family: inherit; outline: none; }
   width: 36px; height: 36px; border-radius: 4px;
   display: flex; align-items: center; justify-content: center;
   font-size: 15px; font-weight: 600; color: #fff; flex-shrink: 0;
+  overflow: hidden;
 }
+.wd-chat-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .wd-chat-info { flex: 1; min-width: 0; }
 .wd-chat-name { font-size: 13px; color: #e0e0e0; font-weight: 500; }
 .wd-chat-last { font-size: 11px; color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
@@ -250,7 +317,10 @@ input, select, textarea { font-family: inherit; outline: none; }
   width: 36px; height: 36px; border-radius: 4px;
   display: flex; align-items: center; justify-content: center;
   font-size: 15px; font-weight: 600; color: #fff; flex-shrink: 0;
+  overflow: hidden;
 }
+.wmsg-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.wmsg-avatar.hidden { visibility: hidden; }
 .wmsg-body { max-width: 60%; }
 .wmsg-sender { font-size: 11px; color: #999; margin-bottom: 3px; }
 .wmsg-row.me .wmsg-sender { text-align: right; }
@@ -261,7 +331,6 @@ input, select, textarea { font-family: inherit; outline: none; }
 }
 .wmsg-row.other .wmsg-bubble { background: #fff; color: #191919; }
 .wmsg-row.me .wmsg-bubble { background: #95EC69; color: #191919; float: right; }
-/* Bubble tails */
 .wmsg-row.other .wmsg-bubble::before {
   content: ''; position: absolute; left: -5px; top: 10px;
   width: 0; height: 0;
@@ -345,8 +414,10 @@ input, select, textarea { font-family: inherit; outline: none; }
   width: 36px; height: 36px; border-radius: 4px;
   display: flex; align-items: center; justify-content: center;
   font-size: 14px; font-weight: 600; color: #fff; flex-shrink: 0;
+  overflow: hidden;
 }
-.mmsg-row.me .mmsg-avatar { display: none; }
+.mmsg-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.mmsg-avatar.hidden { display: none; }
 .mmsg-body { max-width: 70%; }
 .mmsg-sender { font-size: 11px; color: #999; margin-bottom: 2px; }
 .mmsg-row.me .mmsg-sender { text-align: right; }
@@ -387,6 +458,9 @@ input, select, textarea { font-family: inherit; outline: none; }
 </style>
 </head>
 <body>
+<!-- Hidden file input for avatar upload -->
+<input type="file" id="avatarFileInput" accept="image/*" style="display:none" onchange="handleAvatarUpload(this)">
+
 <div class="app">
   <!-- Control Panel -->
   <aside class="controls">
@@ -400,7 +474,7 @@ input, select, textarea { font-family: inherit; outline: none; }
       </div>
     </div>
     <div class="ctrl-body" id="ctrlBody"></div>
-    <div class="ctrl-footer">点击消息可编辑 · 支持本地存储 · 导出为 PNG 图片</div>
+    <div class="ctrl-footer">点击消息可编辑 · 头像支持上传 · 导出为 PNG</div>
   </aside>
 
   <!-- Preview Area -->
@@ -446,6 +520,13 @@ input, select, textarea { font-family: inherit; outline: none; }
         <button class="wm-emoji-btn">😊</button>
       </div>
     </div>
+
+    <!-- Empty state (shown when no sessions) -->
+    <div class="empty-state" id="emptyState" style="display:none">
+      <p>暂无会话</p>
+      <p style="font-size:12px;color:#bbb">点击「+ 添加会话」创建一个新会话开始编辑</p>
+      <button onclick="addSession()">+ 添加会话</button>
+    </div>
   </main>
 </div>
 
@@ -467,16 +548,33 @@ function avatarInitial(str) {
   return str.charAt(0).toUpperCase();
 }
 
+// Render avatar HTML — handles both color initials and custom images
+function avatarBg(avatarData, name) {
+  if (avatarData && avatarData.type === 'color' && avatarData.value) return avatarData.value;
+  if (avatarData && avatarData.type === 'image' && avatarData.value) return 'transparent';
+  return avatarColor(name);
+}
+
+function avatarContent(avatarData, name) {
+  if (avatarData && avatarData.type === 'image' && avatarData.value) {
+    return '<img src="' + escAttr(avatarData.value) + '" alt="">';
+  }
+  return avatarInitial(name);
+}
+
 // ===== State =====
-const STORAGE_KEY = 'wechat-gen-state-v2';
+const STORAGE_KEY = 'wechat-gen-state-v3';
 
 const defaultState = {
   viewMode: 'desktop',
+  myAvatar: null,
+  showMyAvatar: true,
   sessions: [
     {
       id: 's1',
       type: 'private',
       name: '张三',
+      avatar: null,
       messages: [
         { id: 'm1', sender: 'me', content: '你好！最近怎么样？', time: '10:30' },
         { id: 'm2', sender: 'other', content: '挺好的，你呢？', time: '10:31' },
@@ -490,6 +588,7 @@ const defaultState = {
       id: 's2',
       type: 'group',
       name: '产品讨论群',
+      avatar: null,
       messages: [
         { id: 'g1', sender: 'system', content: '你邀请李四、王五加入了群聊', time: '09:00' },
         { id: 'g2', sender: '李四', content: '新版需求文档发群里了，大家看一下', time: '09:15' },
@@ -502,6 +601,7 @@ const defaultState = {
       id: 's3',
       type: 'private',
       name: '老妈',
+      avatar: null,
       messages: [
         { id: 'f1', sender: 'other', content: '吃饭了吗？', time: '12:30' },
         { id: 'f2', sender: 'me', content: '吃了吃了，你呢？', time: '12:32' },
@@ -515,7 +615,16 @@ const defaultState = {
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const loaded = JSON.parse(raw);
+      // Migrate: ensure sessions have avatar field and global myAvatar/showMyAvatar
+      loaded.myAvatar = loaded.myAvatar || null;
+      loaded.showMyAvatar = loaded.showMyAvatar !== undefined ? loaded.showMyAvatar : true;
+      if (loaded.sessions) {
+        loaded.sessions.forEach(s => { s.avatar = s.avatar || null; });
+      }
+      return loaded;
+    }
   } catch(e) {}
   return null;
 }
@@ -526,10 +635,9 @@ function saveState() {
   } catch(e) {}
 }
 
-let state = loadState() || { ...defaultState, sessions: defaultState.sessions.map(s => ({...s, messages: s.messages.map(m => ({...m}))})) };
-// Ensure we have default sessions if state is partial
-if (!state.sessions || state.sessions.length === 0) {
-  state = { ...defaultState, sessions: defaultState.sessions.map(s => ({...s, messages: s.messages.map(m => ({...m}))})) };
+let state = loadState();
+if (!state || !state.sessions || state.sessions.length === 0) {
+  state = JSON.parse(JSON.stringify(defaultState));
 }
 
 // ===== Helpers =====
@@ -559,8 +667,9 @@ function renderAll() {
 function renderControlPanel() {
   const body = document.getElementById('ctrlBody');
   const session = getActiveSession();
+
   if (!session) {
-    body.innerHTML = '<div style="padding:40px;text-align:center;color:#999;">请添加一个会话</div>';
+    body.innerHTML = '<div class="empty-state" style="padding:40px 20px"><p>暂无会话</p><button onclick="addSession()">+ 添加会话</button></div>';
     return;
   }
 
@@ -573,71 +682,90 @@ function renderControlPanel() {
     const active = s.id === state.activeSessionId ? ' active' : '';
     const typeLabel = s.type === 'group' ? '群聊' : '私聊';
     const typeBadge = s.type === 'group' ? 'badge-group' : 'badge-private';
-    html += `<div class="session-item${active}" onclick="selectSession('${s.id}')">
-      <div class="session-avatar" style="background:${avatarColor(s.name)}">${avatarInitial(s.name)}</div>
-      <div class="session-info">
-        <div class="session-name">${escHtml(s.name)} <span class="badge ${typeBadge}">${typeLabel}</span></div>
-        <div class="session-type">${s.messages.length} 条消息</div>
-      </div>
-      <button class="session-delete" onclick="event.stopPropagation();deleteSession('${s.id}')" title="删除">×</button>
-    </div>`;
+    html += '<div class="session-item' + active + '" onclick="selectSession(\'' + s.id + '\')">';
+    html += '<div class="session-avatar" style="background:' + avatarBg(s.avatar, s.name) + '">' + avatarContent(s.avatar, s.name) + '</div>';
+    html += '<div class="session-info">';
+    html += '<div class="session-name">' + escHtml(s.name) + ' <span class="badge ' + typeBadge + '">' + typeLabel + '</span></div>';
+    html += '<div class="session-type">' + s.messages.length + ' 条消息</div>';
+    html += '</div>';
+    html += '<button class="session-delete" onclick="event.stopPropagation();deleteSession(\'' + s.id + '\')" title="删除">×</button>';
+    html += '</div>';
   });
   html += '</div>';
 
   // Session settings
   html += '<div class="section"><div class="section-title">会话设置</div>';
-  html += `<div class="setting-row">
-    <label>名称</label>
-    <input value="${escAttr(session.name)}" onchange="updateSession('${session.id}', {name: this.value})" placeholder="会话名称">
-  </div>`;
-  html += `<div class="setting-row">
-    <label>类型</label>
-    <select onchange="updateSession('${session.id}', {type: this.value})">
-      <option value="private"${session.type === 'private' ? ' selected' : ''}>私聊 (双人)</option>
-      <option value="group"${session.type === 'group' ? ' selected' : ''}>群聊 (多人)</option>
-    </select>
-  </div>`;
+  html += '<div class="setting-row"><label>名称</label><input value="' + escAttr(session.name) + '" onchange="updateSession(\'' + session.id + '\', {name: this.value})" placeholder="会话名称"></div>';
+  html += '<div class="setting-row"><label>类型</label><select onchange="updateSession(\'' + session.id + '\', {type: this.value})">';
+  html += '<option value="private"' + (session.type === 'private' ? ' selected' : '') + '>私聊 (双人)</option>';
+  html += '<option value="group"' + (session.type === 'group' ? ' selected' : '') + '>群聊 (多人)</option>';
+  html += '</select></div>';
   html += '</div>';
+
+  // Avatar customization (per session)
+  html += '<div class="section"><div class="section-title">会话头像</div>';
+  html += '<div class="avatar-custom">';
+  html += '<div class="avatar-preview" style="background:' + avatarBg(session.avatar, session.name) + '" onclick="triggerAvatarUpload(\'' + session.id + '\')" title="点击更换头像">';
+  html += avatarContent(session.avatar, session.name);
+  html += '<div class="avatar-overlay">更换</div>';
+  html += '</div>';
+  html += '<div class="avatar-actions">';
+  html += '<button onclick="triggerAvatarUpload(\'' + session.id + '\')">📷 上传图片</button>';
+  html += '<input type="color" class="avatar-color-input" value="' + (session.avatar && session.avatar.type === 'color' ? session.avatar.value : avatarColor(session.name)) + '" onchange="setSessionAvatarColor(\'' + session.id + '\', this.value)" title="选择颜色">';
+  html += '<button class="avatar-reset" onclick="resetSessionAvatar(\'' + session.id + '\')">重置</button>';
+  html += '</div>';
+  html += '</div></div>';
+
+  // My avatar customization (global)
+  html += '<div class="section"><div class="section-title">我的头像</div>';
+  html += '<div class="avatar-custom">';
+  html += '<div class="avatar-preview" style="background:' + avatarBg(state.myAvatar, '我') + '" onclick="triggerMyAvatarUpload()" title="点击更换头像">';
+  html += avatarContent(state.myAvatar, '我');
+  html += '<div class="avatar-overlay">更换</div>';
+  html += '</div>';
+  html += '<div class="avatar-actions">';
+  html += '<button onclick="triggerMyAvatarUpload()">📷 上传图片</button>';
+  html += '<input type="color" class="avatar-color-input" value="' + (state.myAvatar && state.myAvatar.type === 'color' ? state.myAvatar.value : avatarColor('我')) + '" onchange="setMyAvatarColor(this.value)" title="选择颜色">';
+  html += '<button class="avatar-reset" onclick="resetMyAvatar()">重置</button>';
+  html += '</div>';
+  html += '</div>';
+  html += '<div class="toggle-row" style="margin-top:6px"><span>显示我的头像</span>';
+  html += '<label class="toggle-switch"><input type="checkbox"' + (state.showMyAvatar ? ' checked' : '') + ' onchange="setShowMyAvatar(this.checked)"><span class="toggle-slider"></span></label>';
+  html += '</div></div>';
 
   // Message editor
   html += '<div class="section"><div class="section-title">消息列表</div>';
   html += '<div class="msg-list">';
 
-  session.messages.forEach((m, idx) => {
-    html += `<div class="msg-edit-item">
-      <div class="msg-edit-row">
-        <select class="msg-edit-sender" onchange="updateMessage('${session.id}','${m.id}',{sender: this.value})">
-          <option value="me"${m.sender === 'me' ? ' selected' : ''}>我</option>
-          <option value="system"${m.sender === 'system' ? ' selected' : ''}>系统</option>`;
+  session.messages.forEach(function(m) {
+    html += '<div class="msg-edit-item"><div class="msg-edit-row">';
+    html += '<select class="msg-edit-sender" onchange="updateMessage(\'' + session.id + '\',\'' + m.id + '\',{sender: this.value})">';
+    html += '<option value="me"' + (m.sender === 'me' ? ' selected' : '') + '>我</option>';
+    html += '<option value="system"' + (m.sender === 'system' ? ' selected' : '') + '>系统</option>';
     if (session.type === 'private') {
-      html += `<option value="other"${m.sender === 'other' ? ' selected' : ''}>对方</option>`;
+      html += '<option value="other"' + (m.sender === 'other' ? ' selected' : '') + '>对方</option>';
     } else {
-      senders.forEach(s => {
+      senders.forEach(function(s) {
         if (s !== 'me' && s !== 'system') {
-          html += `<option value="${escAttr(s)}"${m.sender === s ? ' selected' : ''}>${escHtml(s)}</option>`;
+          html += '<option value="' + escAttr(s) + '"' + (m.sender === s ? ' selected' : '') + '>' + escHtml(s) + '</option>';
         }
       });
     }
-    html += `</select>
-        <input class="msg-edit-content" value="${escAttr(m.content)}" placeholder="消息内容"
-          onchange="updateMessage('${session.id}','${m.id}',{content: this.value})">
-        <input class="msg-edit-time" value="${escAttr(m.time)}" placeholder="时间"
-          onchange="updateMessage('${session.id}','${m.id}',{time: this.value})">
-        <button class="msg-edit-del" onclick="deleteMessage('${session.id}','${m.id}')" title="删除">×</button>
-      </div>`;
+    html += '</select>';
+    html += '<input class="msg-edit-content" value="' + escAttr(m.content) + '" placeholder="消息内容" onchange="updateMessage(\'' + session.id + '\',\'' + m.id + '\',{content: this.value})">';
+    html += '<input class="msg-edit-time" value="' + escAttr(m.time) + '" placeholder="时间" onchange="updateMessage(\'' + session.id + '\',\'' + m.id + '\',{time: this.value})">';
+    html += '<button class="msg-edit-del" onclick="deleteMessage(\'' + session.id + '\',\'' + m.id + '\')" title="删除">×</button>';
+    html += '</div>';
     if (session.type === 'group' && m.sender !== 'me' && m.sender !== 'system') {
-      html += `<div class="msg-type-toggle" style="margin-top:4px">
-        <span style="font-size:10px;color:#999;margin-right:4px">发送者:</span>
-        <input value="${escAttr(m.sender)}" placeholder="发送者名字"
-          style="padding:3px 6px;border:1px solid #ddd;border-radius:3px;font-size:11px;width:100px"
-          onchange="updateMessage('${session.id}','${m.id}',{sender: this.value})">
-      </div>`;
+      html += '<div style="margin-top:4px"><span style="font-size:10px;color:#999;margin-right:4px">发送者:</span>';
+      html += '<input value="' + escAttr(m.sender) + '" placeholder="发送者名字" style="padding:3px 6px;border:1px solid #ddd;border-radius:3px;font-size:11px;width:100px" onchange="updateMessage(\'' + session.id + '\',\'' + m.id + '\',{sender: this.value})">';
+      html += '</div>';
     }
     html += '</div>';
   });
 
   html += '</div>';
-  html += `<button class="btn-add-msg" onclick="addMessage('${session.id}')">+ 添加消息</button>`;
+  html += '<button class="btn-add-msg" onclick="addMessage(\'' + session.id + '\')">+ 添加消息</button>';
   html += '</div>';
 
   body.innerHTML = html;
@@ -646,22 +774,31 @@ function renderControlPanel() {
 // ===== Render: Preview =====
 function renderPreview() {
   const session = getActiveSession();
-  renderDesktopWeChat(session);
-  renderMobileWeChat(session);
-
-  // Toggle visibility
+  const emptyState = document.getElementById('emptyState');
   const desktop = document.getElementById('wechatDesktop');
   const mobile = document.getElementById('wechatMobile');
-  if (state.viewMode === 'desktop') {
-    desktop.classList.add('visible');
+
+  if (!session) {
+    // No sessions — show empty state, hide WeChat windows
+    emptyState.style.display = 'block';
+    desktop.classList.remove('visible');
     mobile.classList.remove('visible');
   } else {
-    desktop.classList.remove('visible');
-    mobile.classList.add('visible');
+    emptyState.style.display = 'none';
+    renderDesktopWeChat(session);
+    renderMobileWeChat(session);
+
+    if (state.viewMode === 'desktop') {
+      desktop.classList.add('visible');
+      mobile.classList.remove('visible');
+    } else {
+      desktop.classList.remove('visible');
+      mobile.classList.add('visible');
+    }
   }
 
   // Update view buttons
-  document.querySelectorAll('.btn-view').forEach(b => {
+  document.querySelectorAll('.btn-view').forEach(function(b) {
     b.classList.toggle('active', b.dataset.mode === state.viewMode);
   });
 }
@@ -670,20 +807,17 @@ function renderDesktopWeChat(session) {
   if (!session) return;
 
   // Sidebar chat list
-  const wdChats = document.getElementById('wdChats');
-  let listHtml = '';
-  state.sessions.forEach(s => {
-    const active = s.id === session.id ? ' active' : '';
-    const lastMsg = s.messages.length > 0 ? s.messages[s.messages.length - 1] : null;
-    const lastText = lastMsg ? (lastMsg.content.length > 12 ? lastMsg.content.slice(0, 12) + '...' : lastMsg.content) : '';
-    listHtml += `<div class="wd-chat-item${active}" onclick="selectSession('${s.id}')">
-      <div class="wd-chat-avatar" style="background:${avatarColor(s.name)}">${avatarInitial(s.name)}</div>
-      <div class="wd-chat-info">
-        <div class="wd-chat-name">${escHtml(s.name)}</div>
-        <div class="wd-chat-last">${escHtml(lastText)}</div>
-      </div>
-      <div class="wd-chat-time">${lastMsg ? escHtml(lastMsg.time) : ''}</div>
-    </div>`;
+  var wdChats = document.getElementById('wdChats');
+  var listHtml = '';
+  state.sessions.forEach(function(s) {
+    var active = s.id === session.id ? ' active' : '';
+    var lastMsg = s.messages.length > 0 ? s.messages[s.messages.length - 1] : null;
+    var lastText = lastMsg ? (lastMsg.content.length > 12 ? lastMsg.content.slice(0, 12) + '...' : lastMsg.content) : '';
+    listHtml += '<div class="wd-chat-item' + active + '" onclick="selectSession(\'' + s.id + '\')">';
+    listHtml += '<div class="wd-chat-avatar" style="background:' + avatarBg(s.avatar, s.name) + '">' + avatarContent(s.avatar, s.name) + '</div>';
+    listHtml += '<div class="wd-chat-info"><div class="wd-chat-name">' + escHtml(s.name) + '</div><div class="wd-chat-last">' + escHtml(lastText) + '</div></div>';
+    listHtml += '<div class="wd-chat-time">' + (lastMsg ? escHtml(lastMsg.time) : '') + '</div>';
+    listHtml += '</div>';
   });
   wdChats.innerHTML = listHtml;
 
@@ -691,25 +825,38 @@ function renderDesktopWeChat(session) {
   document.getElementById('wdHeader').textContent = session.name;
 
   // Chat area
-  const chatArea = document.getElementById('wdChatArea');
-  let msgHtml = '';
-  session.messages.forEach(m => {
+  var chatArea = document.getElementById('wdChatArea');
+  var msgHtml = '';
+  session.messages.forEach(function(m) {
     if (m.sender === 'system') {
-      msgHtml += `<div class="wmsg-system">${escHtml(m.content)}</div>`;
+      msgHtml += '<div class="wmsg-system">' + escHtml(m.content) + '</div>';
     } else {
-      const isMe = m.sender === 'me';
-      const rowClass = isMe ? 'me' : 'other';
-      const senderName = isMe ? '我' : (session.type === 'private' ? session.name : m.sender);
-      const senderDisplay = session.type === 'group' && !isMe ? senderName : '';
-      msgHtml += `<div class="wmsg-row ${rowClass}">
-        <div class="wmsg-avatar" style="background:${avatarColor(senderName)}">${avatarInitial(senderName)}</div>
-        <div class="wmsg-body">
-          ${senderDisplay ? `<div class="wmsg-sender">${escHtml(senderDisplay)}</div>` : ''}
-          <div class="wmsg-bubble">${escHtml(m.content)}</div>
-        </div>
-      </div>`;
-      // Time between messages
-      msgHtml += `<div class="wmsg-time">${escHtml(m.time)}</div>`;
+      var isMe = m.sender === 'me';
+      var rowClass = isMe ? 'me' : 'other';
+
+      // Determine avatar for this message
+      var avData, avName;
+      if (isMe) {
+        avData = state.myAvatar;
+        avName = '我';
+      } else if (session.type === 'private') {
+        avData = session.avatar;
+        avName = session.name;
+      } else {
+        avData = null;
+        avName = m.sender;
+      }
+
+      var senderDisplay = (session.type === 'group' && !isMe) ? m.sender : '';
+      var avatarHidden = isMe && !state.showMyAvatar ? ' hidden' : '';
+
+      msgHtml += '<div class="wmsg-row ' + rowClass + '">';
+      msgHtml += '<div class="wmsg-avatar' + avatarHidden + '" style="background:' + avatarBg(avData, avName) + '">' + avatarContent(avData, avName) + '</div>';
+      msgHtml += '<div class="wmsg-body">';
+      if (senderDisplay) msgHtml += '<div class="wmsg-sender">' + escHtml(senderDisplay) + '</div>';
+      msgHtml += '<div class="wmsg-bubble">' + escHtml(m.content) + '</div>';
+      msgHtml += '</div></div>';
+      msgHtml += '<div class="wmsg-time">' + escHtml(m.time) + '</div>';
     }
   });
   chatArea.innerHTML = msgHtml;
@@ -720,27 +867,100 @@ function renderMobileWeChat(session) {
 
   document.getElementById('wmNavTitle').textContent = session.name;
 
-  const chatArea = document.getElementById('wmChatArea');
-  let msgHtml = '';
-  session.messages.forEach(m => {
+  var chatArea = document.getElementById('wmChatArea');
+  var msgHtml = '';
+  session.messages.forEach(function(m) {
     if (m.sender === 'system') {
-      msgHtml += `<div class="mmsg-system">${escHtml(m.content)}</div>`;
+      msgHtml += '<div class="mmsg-system">' + escHtml(m.content) + '</div>';
     } else {
-      const isMe = m.sender === 'me';
-      const rowClass = isMe ? 'me' : 'other';
-      const senderName = isMe ? '我' : (session.type === 'private' ? session.name : m.sender);
-      const senderDisplay = session.type === 'group' && !isMe ? senderName : '';
-      msgHtml += `<div class="mmsg-row ${rowClass}">
-        <div class="mmsg-avatar" style="background:${avatarColor(senderName)}">${avatarInitial(senderName)}</div>
-        <div class="mmsg-body">
-          ${senderDisplay ? `<div class="mmsg-sender">${escHtml(senderDisplay)}</div>` : ''}
-          <div class="mmsg-bubble">${escHtml(m.content)}</div>
-        </div>
-      </div>`;
-      msgHtml += `<div class="mmsg-time">${escHtml(m.time)}</div>`;
+      var isMe = m.sender === 'me';
+      var rowClass = isMe ? 'me' : 'other';
+
+      var avData, avName;
+      if (isMe) {
+        avData = state.myAvatar;
+        avName = '我';
+      } else if (session.type === 'private') {
+        avData = session.avatar;
+        avName = session.name;
+      } else {
+        avData = null;
+        avName = m.sender;
+      }
+
+      var senderDisplay = (session.type === 'group' && !isMe) ? m.sender : '';
+      var avatarHidden = isMe && !state.showMyAvatar ? ' hidden' : '';
+
+      msgHtml += '<div class="mmsg-row ' + rowClass + '">';
+      msgHtml += '<div class="mmsg-avatar' + avatarHidden + '" style="background:' + avatarBg(avData, avName) + '">' + avatarContent(avData, avName) + '</div>';
+      msgHtml += '<div class="mmsg-body">';
+      if (senderDisplay) msgHtml += '<div class="mmsg-sender">' + escHtml(senderDisplay) + '</div>';
+      msgHtml += '<div class="mmsg-bubble">' + escHtml(m.content) + '</div>';
+      msgHtml += '</div></div>';
+      msgHtml += '<div class="mmsg-time">' + escHtml(m.time) + '</div>';
     }
   });
   chatArea.innerHTML = msgHtml;
+}
+
+// ===== Avatar Actions =====
+var _pendingAvatarSessionId = null;
+
+function triggerAvatarUpload(sessionId) {
+  _pendingAvatarSessionId = sessionId;
+  document.getElementById('avatarFileInput').click();
+}
+
+function triggerMyAvatarUpload() {
+  _pendingAvatarSessionId = '__my__';
+  document.getElementById('avatarFileInput').click();
+}
+
+function handleAvatarUpload(input) {
+  var file = input.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var dataUrl = e.target.result;
+    var avatarObj = { type: 'image', value: dataUrl };
+    if (_pendingAvatarSessionId === '__my__') {
+      state.myAvatar = avatarObj;
+    } else if (_pendingAvatarSessionId) {
+      var session = state.sessions.find(function(s) { return s.id === _pendingAvatarSessionId; });
+      if (session) session.avatar = avatarObj;
+    }
+    _pendingAvatarSessionId = null;
+    input.value = '';
+    renderAll();
+  };
+  reader.readAsDataURL(file);
+}
+
+function setSessionAvatarColor(sessionId, color) {
+  var session = state.sessions.find(function(s) { return s.id === sessionId; });
+  if (session) session.avatar = { type: 'color', value: color };
+  renderAll();
+}
+
+function setMyAvatarColor(color) {
+  state.myAvatar = { type: 'color', value: color };
+  renderAll();
+}
+
+function resetSessionAvatar(sessionId) {
+  var session = state.sessions.find(function(s) { return s.id === sessionId; });
+  if (session) session.avatar = null;
+  renderAll();
+}
+
+function resetMyAvatar() {
+  state.myAvatar = null;
+  renderAll();
+}
+
+function setShowMyAvatar(checked) {
+  state.showMyAvatar = checked;
+  renderAll();
 }
 
 // ===== Actions =====
@@ -750,13 +970,15 @@ function selectSession(id) {
 }
 
 function addSession() {
-  const id = genId();
+  var id = genId();
+  var now = new Date().toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit'});
   state.sessions.push({
-    id,
+    id: id,
     type: 'private',
     name: '新联系人',
+    avatar: null,
     messages: [
-      { id: genId(), sender: 'system', content: '你已添加了新联系人，现在可以开始聊天了。', time: new Date().toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit'}) }
+      { id: genId(), sender: 'system', content: '你已添加了新联系人，现在可以开始聊天了。', time: now }
     ]
   });
   state.activeSessionId = id;
@@ -764,21 +986,21 @@ function addSession() {
 }
 
 function deleteSession(id) {
-  if (state.sessions.length <= 1) return;
-  state.sessions = state.sessions.filter(s => s.id !== id);
-  if (state.activeSessionId === id) {
+  state.sessions = state.sessions.filter(function(s) { return s.id !== id; });
+  if (state.sessions.length === 0) {
+    state.activeSessionId = null;
+  } else if (state.activeSessionId === id) {
     state.activeSessionId = state.sessions[0].id;
   }
   renderAll();
 }
 
 function updateSession(id, data) {
-  const session = state.sessions.find(s => s.id === id);
+  var session = state.sessions.find(function(s) { return s.id === id; });
   if (!session) return;
   Object.assign(session, data);
-  // If switching from group to private, update 'other' senders
   if (data.type === 'private') {
-    session.messages.forEach(m => {
+    session.messages.forEach(function(m) {
       if (m.sender !== 'me' && m.sender !== 'system') m.sender = 'other';
     });
   }
@@ -786,9 +1008,9 @@ function updateSession(id, data) {
 }
 
 function addMessage(sessionId) {
-  const session = state.sessions.find(s => s.id === sessionId);
+  var session = state.sessions.find(function(s) { return s.id === sessionId; });
   if (!session) return;
-  const defaultSender = session.type === 'private' ? 'me' : 'me';
+  var defaultSender = 'me';
   session.messages.push({
     id: genId(),
     sender: defaultSender,
@@ -799,18 +1021,18 @@ function addMessage(sessionId) {
 }
 
 function updateMessage(sessionId, msgId, data) {
-  const session = state.sessions.find(s => s.id === sessionId);
+  var session = state.sessions.find(function(s) { return s.id === sessionId; });
   if (!session) return;
-  const msg = session.messages.find(m => m.id === msgId);
+  var msg = session.messages.find(function(m) { return m.id === msgId; });
   if (!msg) return;
   Object.assign(msg, data);
   renderAll();
 }
 
 function deleteMessage(sessionId, msgId) {
-  const session = state.sessions.find(s => s.id === sessionId);
+  var session = state.sessions.find(function(s) { return s.id === sessionId; });
   if (!session) return;
-  session.messages = session.messages.filter(m => m.id !== msgId);
+  session.messages = session.messages.filter(function(m) { return m.id !== msgId; });
   renderAll();
 }
 
@@ -820,19 +1042,24 @@ function setViewMode(mode) {
 }
 
 async function exportImage() {
-  const target = state.viewMode === 'desktop'
+  var target = state.viewMode === 'desktop'
     ? document.getElementById('wechatDesktop')
     : document.getElementById('wechatMobile');
 
+  if (!target.classList.contains('visible')) {
+    alert('当前视图无可导出的聊天窗口。');
+    return;
+  }
+
   try {
-    const canvas = await html2canvas(target, {
+    var canvas = await html2canvas(target, {
       backgroundColor: null,
       scale: 2,
       useCORS: true,
       logging: false
     });
-    const link = document.createElement('a');
-    link.download = `wechat-chat-${Date.now()}.png`;
+    var link = document.createElement('a');
+    link.download = 'wechat-chat-' + Date.now() + '.png';
     link.href = canvas.toDataURL('image/png');
     link.click();
   } catch(e) {
